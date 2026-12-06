@@ -29,6 +29,7 @@ export const categories = {
 export const allPortfolioData = [
   {
     title: "Seagrid App",
+    slug: "seagrid-app",
     description: "React native app",
     imageUrl: "/seagrid-app.png",
     link: "https://play.google.com/store/apps/details?id=se.seagrid",
@@ -43,6 +44,7 @@ export const allPortfolioData = [
   },
   {
     title: "Planeringsverktyget",
+    slug: "planeringsverktyget",
     description: "Wordpress plugin",
     imageUrl: "/planeringsverktyget.png",
     link: "https://github.com/gutamuw/my-react-plugin",
@@ -58,6 +60,7 @@ export const allPortfolioData = [
   },
   {
     title: "Begravningar.se",
+    slug: "begravningar-se",
     description: "Map search feature",
     imageUrl: "/begravningarse.png",
     link: "https://www.begravningar.se/",
@@ -72,6 +75,7 @@ export const allPortfolioData = [
   },
   {
     title: "Elagent.com",
+    slug: "elagent-com",
     description: "Website project & SEO",
     imageUrl: "/elagent-screenshot.png",
     link: "https://elagent.com/",
@@ -84,6 +88,7 @@ export const allPortfolioData = [
   },
   {
     title: "Seagrid single sign-on",
+    slug: "seagrid-single-sign-on",
     description: "Firebase authentication plugin",
     imageUrl: "/seagrid_sso.jpg",
     link: "https://www.seagrid.se/app-login/  ",
@@ -99,6 +104,7 @@ export const allPortfolioData = [
   },
   {
     title: "Livsarkivet.se",
+    slug: "livsarkivet-se",
     description: "Website project",
     imageUrl: "/livsarkivet.png",
     link: "https://www.livsarkivet.se/",
@@ -113,6 +119,7 @@ export const allPortfolioData = [
   },
   {
     title: "Room Booker",
+    slug: "room-booker",
     description: "Fullstack React Native App",
     imageUrl: "/room-booker.jfif",
     link: "https://github.com/gutamuw/room-booker",
@@ -127,6 +134,7 @@ export const allPortfolioData = [
   },
   {
     title: "Älvkarleby",
+    slug: "alvkarleby",
     description: "Website project",
     imageUrl: "/alvkarleby-screenshot.png",
     link: "https://www.alvkarlebybegravningsbyra.se/",
@@ -141,6 +149,7 @@ export const allPortfolioData = [
   },
   {
     title: "Sandstedts.se",
+    slug: "sandstedts-se",
     description: "Website project",
     imageUrl: "/sandstedts-screenshot.png",
     link: "https://www.sandstedt.se/",
@@ -155,6 +164,7 @@ export const allPortfolioData = [
   },
   {
     title: "Rogerelverskog.se",
+    slug: "rogerelverskog-se",
     description: "Website project",
     imageUrl: "/roger-screenshot.png",
     link: "https://rogerelverskog.se/",
@@ -167,6 +177,7 @@ export const allPortfolioData = [
   },
   {
     title: "Superbgroup.se",
+    slug: "superbgroup-se",
     description: "Website project",
     imageUrl: "/superb_screenshot.png",
     link: "https://superbgroup.se/",
@@ -179,6 +190,7 @@ export const allPortfolioData = [
   },
   {
     title: "TheChat",
+    slug: "thechat",
     description: "API & WebSocket",
     imageUrl: "/theChat-screenshot.JPG",
     link: "https://github.com/gutamuw/theChat",
@@ -193,6 +205,7 @@ export const allPortfolioData = [
   },
   {
     title: "Djurappen",
+    slug: "djurappen",
     description: "React, API & Framer Motion",
     imageUrl: "/djurappen.JPG",
     link: "https://github.com/gutamuw/animalFeeder",
@@ -205,6 +218,7 @@ export const allPortfolioData = [
   },
   {
     title: "Halldoffs.se",
+    slug: "halldoffs-se",
     description: "Website project",
     imageUrl: "/halldoffs-screenshot.png",
     link: "https://www.halldoffs.se/",

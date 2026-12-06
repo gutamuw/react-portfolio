@@ -38,3 +38,30 @@ p {
   font-weight: 300;
   font-size: 1.2rem;
 }
+
+/* Slide/curtain transitions must never create a horizontal scrollbar. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keep the scrollbar space reserved, so the viewport doesn't change width
+   between pages that do and don't scroll. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Reduced motion: motion's MotionConfig handles JS animations; also drop
+   CSS transitions and pause the infinite logo slider (it animates through an
+   inline CSS animation and has no pause prop). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .logo-slider-section [id^="slider_"] {
+    animation-play-state: paused !important;
+  }
+}

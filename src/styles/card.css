@@ -3,12 +3,10 @@
   background-color: var(--black);
   border: 1px solid #ffffff20;
   border-radius: 8px;
-  transition: transform 0.2s;
   cursor: pointer;
   width: 100%;
   /*max-width: 300px;*/
   color: var(--white);
-  overflow: hidden;
 }
 
 .card ul {
@@ -33,28 +31,43 @@ p {
   color: var(--white-transparent);
 }
 
-.card a {
+/* Whole-card link (stretched over the card). */
+.card-stretched-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.card-stretched-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+/* Decorative "opens externally" arrow in the corner. */
+.card-link {
   position: absolute;
   top: 1rem;
   right: 1rem;
+  display: inline-block;
 }
 
-.card a svg {
+.card-link svg {
   color: var(--white);
 }
 
 .card-image-wrapper {
   position: relative;
   width: 100%;
-  height: 175px;
-  overflow: hidden;
+  aspect-ratio: 2 / 1;
 }
 
 .card-image {
+  display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.2s;
   object-fit: cover;
+  border-radius: 8px 8px 0 0;
 }
 
 .card-gradient-overlay {
@@ -68,10 +81,11 @@ p {
     rgba(0, 0, 0, 0.3),
     rgba(0, 0, 0, 0.7)
   );
+  border-radius: 8px 8px 0 0;
   pointer-events: none;
 }
 
-#jobCategory {
+.card-category {
   position: absolute;
   top: 1rem;
   left: 1rem;

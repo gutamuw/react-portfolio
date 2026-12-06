@@ -1,5 +1,5 @@
 import "../styles/about.css";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Slider from "react-infinite-logo-slider";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,104 +12,129 @@ import {
   faNodeJs,
 } from "@fortawesome/free-brands-svg-icons";
 import { SiMongodb, SiTypescript } from "react-icons/si";
+import MaskedText from "./MaskedText.jsx";
+import { usePageTransition } from "./PageTransition.jsx";
+import {
+  EASE_OUT,
+  fadeUp,
+  revealFadeUp,
+  stagger,
+} from "../animations/motion.js";
 
+const skills = [
+  "HTML",
+  "CSS/SCSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "React Native",
+  "PHP",
+  "Express.js",
+  "Node",
+  "Elysia",
+  "MongoDB",
+  "Wordpress",
+  "Responsive Design",
+  "Github",
+  "CI/CD",
+];
+
+// Bento box that fades up, then cascades its own children.
+const boxVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: EASE_OUT,
+      staggerChildren: 0.03,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const tagVariants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
+};
+
+const floatAnimation = {
+  y: [-20, 20, -20],
+  transition: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+};
+
+// Cascade: heading letters -> paragraphs -> skills (+ its tags) -> education.
+// The photo / logo column is viewport-triggered (below the fold on mobile) and
+// waits for the page reveal when it is already in view.
 function AboutSection() {
+  const reduceMotion = useReducedMotion();
+  const { getRevealDelay } = usePageTransition();
+
   return (
     <>
-      <div className="wrapper">
-        <div className="about-section">
-          <h1>
-            {Array.from("ABOUT ME.").map((letter, index) => (
-              <motion.span
-                key={index}
-                style={{ display: "inline-block", cursoer: "pointer" }}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 200,
-                  damping: 20,
-                  delay: index * 0.1,
-                }}
-              >
-                {letter === " " ? "\u00A0" : letter}
-              </motion.span>
-            ))}
-          </h1>
-          <motion.div>
-            <p>
-              I'm a fullstack developer focused on building modern web and
-              mobile applications with React and React Native. I work across the
-              stack with Node.js, ElysiaJS, Express, and MongoDB, with a strong
-              focus on creating great user experiences.
-            </p>
-            <p>
-              I started out with WordPress, PHP, and JavaScript before moving
-              into the React ecosystem and app development. These days I'm
-              exploring headless WordPress and Astro, while continuing to build
-              and work across both frontend and backend.
-            </p>
+      <motion.div className="wrapper" variants={stagger(0.15)}>
+        <motion.div className="about-section" variants={stagger(0.2)}>
+          <MaskedText as="h1" text="ABOUT ME." />
+          <motion.div variants={stagger(0.12)}>
+            <motion.p variants={fadeUp}>
+              I&apos;m a fullstack developer, musician and creative at heart. I
+              build modern web and mobile applications, enjoying everything from
+              turning ideas into finished products to finding smart solutions to
+              complex problems.
+            </motion.p>
+            <motion.p variants={fadeUp}>
+              Outside of development, I&apos;ve been playing guitar for nearly
+              two decades, performing with various artists across Sweden and at
+              live events. Music has shaped my creative mindset and taught me to
+              think outside the box — something I bring into both development
+              and design.
+            </motion.p>
           </motion.div>
-        </div>
+        </motion.div>
         <motion.div
           className="skills-section bento-box"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{
-            type: "spring",
-            stiffness: 200,
-            duration: 1,
-            delay: 1.5,
-          }}
+          variants={boxVariants}
         >
           <h2>Skills</h2>
           <ul>
-            <li>HTML</li>
-            <li>CSS/SCSS</li>
-            <li>JavaScript</li>
-            <li>TypeScript</li>
-            <li>React</li>
-            <li>React Native</li>
-            <li>PHP</li>
-            <li>Express.js</li>
-            <li>Node</li>
-            <li>Elysia</li>
-            <li>MongoDB</li>
-            <li>Wordpress</li>
-            <li>Responsive Design</li>
-            <li>Github</li>
-            <li>CI/CD</li>
+            {skills.map((skill) => (
+              <motion.li key={skill} variants={tagVariants}>
+                {skill}
+              </motion.li>
+            ))}
           </ul>
         </motion.div>
         <motion.div
           className="education-section bento-box"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ type: "spring", stiffness: 200, duration: 1, delay: 2 }}
+          variants={boxVariants}
         >
           <h2>Education</h2>
           <ul>
-            <li>
+            <motion.li variants={tagVariants}>
               <strong>Digital Media</strong> - Stockholm University
-            </li>
-            <li>
+            </motion.li>
+            <motion.li variants={tagVariants}>
               <strong>Frontend Developer</strong> - Medieinstitutet
-            </li>
+            </motion.li>
           </ul>
         </motion.div>
         <motion.div
           className="media-section"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 3, delay: 1 }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={revealFadeUp}
+          custom={getRevealDelay}
         >
           <div className="img-section">
+            {/* Infinite float; static when the user prefers reduced motion
+                (the section itself then only fades in). */}
             <motion.img
               src="/me.jpg"
               alt="ludde"
               initial={{ y: 0 }}
-              animate={{ y: [-20, 20, -20] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              animate={reduceMotion ? { y: 0 } : floatAnimation}
             />
           </div>
           <div className="logo-slider-section">
@@ -156,7 +181,7 @@ function AboutSection() {
             </Slider>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </>
   );
 }

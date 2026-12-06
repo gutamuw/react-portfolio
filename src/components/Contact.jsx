@@ -1,4 +1,5 @@
 import "../styles/contact.css";
+import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
 import {
@@ -6,51 +7,65 @@ import {
   faLinkedin,
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
+import MaskedText from "./MaskedText.jsx";
+import { SPRING_PRESS, fadeUp, stagger } from "../animations/motion.js";
 
+const socials = [
+  { href: "https://github.com/gutamuw", icon: faGithub, label: "GitHub" },
+  {
+    href: "https://www.linkedin.com/in/ludde-elverskog/",
+    icon: faLinkedin,
+    label: "LinkedIn",
+  },
+  {
+    href: "https://www.instagram.com/ludvigelverskog/",
+    icon: faInstagram,
+    label: "Instagram",
+  },
+];
+
+// Cascade: heading letters -> intro -> email -> phone -> "Find me on" -> icons.
 function Contact() {
   return (
     <>
-      <div className="contact-section wrapper">
-        <h1>Connect with me.</h1>
-        <p>
-          I'm always open to new opportunities and collaborations. Feel free to
-          reach out!
-        </p>
-        <div className="contact-info">
-          <a href="mailto:ludde.elverskog@gmail.com">
+      <motion.div
+        className="contact-section wrapper"
+        variants={stagger(0.15)}
+      >
+        <MaskedText as="h1" text="Connect with me." />
+        <motion.p variants={fadeUp}>
+          I&apos;m always open to new opportunities and collaborations. Feel
+          free to reach out!
+        </motion.p>
+        <motion.div className="contact-info" variants={stagger(0.1)}>
+          <motion.a href="mailto:ludde.elverskog@gmail.com" variants={fadeUp}>
             <FontAwesomeIcon icon={faEnvelope} className="icon" />
             ludde.elverskog@gmail.com
-          </a>
-          <a href="phone:0767746292">
+          </motion.a>
+          <motion.a href="tel:0767746292" variants={fadeUp}>
             <FontAwesomeIcon icon={faPhone} className="icon" />
             076-7746292
-          </a>
-          <h2>Find me on</h2>
-          <div className="social-links">
-            <a
-              href="https://github.com/gutamuw"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FontAwesomeIcon icon={faGithub} className="icon" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ludde-elverskog/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FontAwesomeIcon icon={faLinkedin} className="icon" />
-            </a>
-            <a
-              href="https://www.instagram.com/ludvigelverskog/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FontAwesomeIcon icon={faInstagram} className="icon" />
-            </a>
-          </div>
-        </div>
-      </div>
+          </motion.a>
+          <motion.h2 variants={fadeUp}>Find me on</motion.h2>
+          <motion.div className="social-links" variants={stagger(0.08)}>
+            {socials.map(({ href, icon, label }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                variants={fadeUp}
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+                transition={SPRING_PRESS}
+              >
+                <FontAwesomeIcon icon={icon} className="icon" />
+              </motion.a>
+            ))}
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </>
   );
 }

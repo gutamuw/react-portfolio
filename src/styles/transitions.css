@@ -1,0 +1,50 @@
+/* Route stack + page transition curtain */
+
+.route-stack {
+  position: relative;
+}
+
+.page {
+  width: 100%;
+}
+
+.page-content {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  pointer-events: none;
+}
+
+.curtain-panel {
+  flex: 1 1 0;
+  height: 100%;
+  /* Overlap by 1px so no hairline gaps show between panels. */
+  margin-right: -1px;
+  background-color: var(--green);
+}
+
+/* Masked text: letters / lines slide up from behind an overflow mask */
+
+.mask-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Room for descenders and diacritics without clipping them. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask > span {
+  display: inline-block;
+}

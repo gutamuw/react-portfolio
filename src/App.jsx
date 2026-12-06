@@ -8,81 +8,62 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import Portfolio from "./components/Portfolio/Portfolio.jsx";
 import Contact from "./components/Contact.jsx";
+import NotFound from "./components/NotFound.jsx";
 import GridBackground from "./components/AnimatedBackground.jsx";
+import PageTransition from "./components/PageTransition.jsx";
+
+// Scroll is reset by hand once the old page has left (behind the curtain),
+// so the browser must not restore it on its own.
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+const routes = [
+  { path: "/", element: <HeroSection /> },
+  { path: "/about", element: <AboutSection /> },
+  { path: "/portfolio", element: <Portfolio /> },
+  { path: "/contact", element: <Contact /> },
+  { path: "*", element: <NotFound /> },
+];
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const type = useReducedMotion() ? "reduced" : "curtain";
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 50 }}
-              transition={{ duration: 0.5 }}
-            >
-              <HeroSection />
-            </motion.div>
-          }
-        />
-        <Route
-          path="/about"
-          element={
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.5 }}
-            >
-              <AboutSection />
-            </motion.div>
-          }
-        />
-        <Route
-          path="/portfolio"
-          element={
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Portfolio />
-            </motion.div>
-          }
-        />
-        <Route
-          path="/contact"
-          element={
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Contact />
-            </motion.div>
-          }
-        />
-      </Routes>
-    </AnimatePresence>
+    <main className="route-stack">
+      {/* "wait": the curtain covers the old page before the new one mounts. */}
+      <AnimatePresence
+        mode="wait"
+        custom={type}
+        onExitComplete={() => window.scrollTo(0, 0)}
+      >
+        <Routes location={location} key={location.pathname}>
+          {routes.map(({ path, element }) => (
+            <Route
+              key={path}
+              path={path}
+              element={<PageTransition>{element}</PageTransition>}
+            />
+          ))}
+        </Routes>
+      </AnimatePresence>
+    </main>
   );
 }
 
 function App() {
   return (
-    <Router>
-      <GridBackground />
-      <Header />
-      <AnimatedRoutes />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <GridBackground />
+        <Header />
+        <AnimatedRoutes />
+      </Router>
+    </MotionConfig>
   );
 }
 

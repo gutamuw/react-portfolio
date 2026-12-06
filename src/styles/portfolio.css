@@ -4,6 +4,7 @@
   gap: 2rem;
   align-items: center;
   width: 100%;
+  position: relative;
 }
 
 .portfolio-section h1 {
@@ -15,7 +16,7 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /*justify-content: center;*/
   align-items: center;
   gap: 2rem;
   max-width: 1155px;
@@ -50,25 +51,70 @@
   background-color: var(--black-transparent);
 }
 
-.segmented-controls > div {
+.segmented-controls > button {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
   cursor: pointer;
   padding: 0.4rem 1rem;
   border: 1px solid transparent;
   border-radius: 45px;
+  background: none;
+  font: inherit;
   color: var(--white-transparent);
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background-color 0.2s;
+  transition: color 0.2s;
 }
 
-.segmented-controls > div:hover {
+.segmented-controls > button:hover,
+.segmented-controls > button.active {
   color: var(--white);
-  border-color: #ffffff20;
 }
 
-.segmented-controls > div.active {
-  color: var(--white);
-  border-color: var(--green);
+.segmented-controls > button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Active filter pill: one element shared via layoutId, slides between buttons. */
+.filter-pill {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--green);
+  border-radius: 45px;
   background-color: var(--green-transparent);
+}
+
+.filter-label {
+  position: relative;
+  display: inline-block;
+}
+
+/* Small screens: one row that scrolls sideways instead of wrapping the pill
+   container into a lopsided blob. The segmented control has layoutScroll so
+   the active pill still animates correctly while scrolled. */
+@media (max-width: 640px) {
+  .segmented-controls {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    gap: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .segmented-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmented-controls > button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+.portfolio-card {
+  position: relative;
+  width: 100%;
 }
